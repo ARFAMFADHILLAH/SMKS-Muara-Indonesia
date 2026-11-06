@@ -32,23 +32,33 @@ export type NavEntry = {
 export const navEntries: NavEntry[] = [
   { label: "Beranda", href: "#beranda" },
   {
-    label: "Profil Sekolah",
+    label: "Profil",
     items: [
-      { label: "Profil Umum", href: "#profil", desc: "Statistik, akreditasi & data sekolah" },
-      { label: "Kepala Sekolah", href: "#kepala-sekolah", desc: "Profil dan sapaan kepala sekolah" },
-      { label: "Kurikulum", href: "#kurikulum", desc: "Program keahlian Manajemen Perkantoran" },
-      { label: "Fasilitas", href: "#fasilitas", desc: "Ruang kelas, laboratorium & perpustakaan" },
+      { label: "Tentang Sekolah", href: "#profil", desc: "Statistik, akreditasi & data sekolah" },
+      { label: "Sejarah", href: "#sejarah", desc: "Perjalanan berdirinya SMKS Muara Indonesia" },
+      { label: "Visi dan Misi", href: "#visi-misi", desc: "Tujuan, visi dan misi sekolah" },
+      { label: "Dewan Guru & Staf", href: "#guru-staf", desc: "Daftar pengajar dan tenaga kependidikan" },
+      { label: "Sarana dan Fasilitas", href: "#fasilitas", desc: "Ruang kelas, laboratorium & perpustakaan" },
+      { label: "Program Keahlian", href: "#kurikulum", desc: "Jurusan dan kompetensi unggulan" },
     ],
   },
   {
     label: "Kesiswaan",
     items: [
-      { label: "Ekstrakurikuler", href: "#ekstrakurikuler", desc: "Kegiatan pilihan di luar kelas" },
-      { label: "Galeri", href: "#galeri", desc: "Potret kegiatan sekolah" },
-      { label: "Berita & Informasi", href: "#berita", desc: "Kabar terbaru & info PPDB" },
+      { label: "Ekstrakurikuler", href: "#ekstrakurikuler", desc: "Kegiatan pengembangan bakat siswa" },
+      { label: "Prestasi Siswa", href: "#prestasi", desc: "Daftar prestasi akademik & non-akademik" },
+      { label: "Ruang Kreatif", href: "#ruang-kreatif", desc: "Karya, inovasi, dan kreativitas siswa" },
     ],
   },
-  { label: "Testimoni", href: "#testimoni" },
+  {
+    label: "Informasi",
+    items: [
+      { label: "Berita dan Artikel", href: "#berita", desc: "Kabar terbaru dan pengumuman" },
+      { label: "Agenda Kegiatan", href: "#agenda", desc: "Kalender kegiatan sekolah" },
+      { label: "Galeri Dokumentasi", href: "#galeri", desc: "Potret kegiatan dan lingkungan" },
+      { label: "Dokumen dan Unduhan", href: "#dokumen", desc: "Brosur, formulir dan berkas resmi" },
+    ],
+  },
   { label: "Kontak", href: "#kontak" },
 ];
 

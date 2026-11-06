@@ -1,36 +1,18 @@
 import { Star } from "lucide-react";
-
-const testimonials = [
-  {
-    name: "Nama Siswa",
-    role: "Alumni Manajemen Perkantoran",
-    rating: 5,
-    quote: "Belajar di SMKS Muara Indonesia membekali saya keterampilan perkantoran yang langsung terpakai saat bekerja.",
-  },
-  {
-    name: "Nama Orang Tua",
-    role: "Wali Murid",
-    rating: 5,
-    quote: "Guru-gurunya komunikatif dan lingkungan sekolahnya mendukung pembentukan karakter anak.",
-  },
-  {
-    name: "Nama Siswa",
-    role: "Siswa Kelas XI",
-    rating: 4,
-    quote: "Fasilitas lab dan praktiknya membantu saya memahami materi administrasi perkantoran dengan lebih mudah.",
-  },
-];
+import { getTestimonials } from "@/lib/db";
 
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=SMKS+Muara+Indonesia+Jakarta+Jl.+Cipinang+Muara+III+Kav.+PLN";
 
-export default function Testimonials() {
+export default async function Testimonials() {
+  const testimonials = await getTestimonials();
+
   return (
     <div>
       <div className="grid gap-6 md:grid-cols-3">
-        {testimonials.map((t, i) => (
+        {testimonials.map((t) => (
           <div
-            key={i}
+            key={t.id}
             className="border border-slate-200/70 p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm"
           >
             <div className="mb-3 flex gap-0.5">
@@ -43,7 +25,7 @@ export default function Testimonials() {
                 />
               ))}
             </div>
-            <p className="mb-4 text-sm leading-relaxed text-slate-700">"{t.quote}"</p>
+            <p className="mb-4 text-sm leading-relaxed text-slate-700">"{t.content}"</p>
             <div>
               <p className="text-sm font-medium text-slate-900">{t.name}</p>
               <p className="text-xs text-slate-500">{t.role}</p>
