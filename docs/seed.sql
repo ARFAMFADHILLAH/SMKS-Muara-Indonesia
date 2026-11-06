@@ -1,4 +1,4 @@
--- Seed data for SMKS Muara Indonesia Jakarta
+-- Real Data Seed for SMKS Muara Indonesia Jakarta
 
 -- 1. School Profile
 insert into public.school_profiles (
@@ -12,14 +12,21 @@ insert into public.school_profiles (
     total_teachers,
     total_classrooms,
     total_laboratories,
+    total_study_groups,
     land_area,
     electrical_power,
+    history,
+    vision,
+    mission,
+    curriculum_description,
     principal_name,
     principal_greeting,
-    principal_message
+    principal_message,
+    principal_photo,
+    principal_facts
 ) values (
     'SMKS Muara Indonesia Jakarta',
-    'Wujudkan masa depan karier yang profesional dan berkarakter',
+    'Wujudkan masa depan karier yang profesional',
     'A',
     'Jl. Cipinang Muara 3 Kav PLN, Jatinegara, Jakarta Timur',
     '021-8500965',
@@ -28,19 +35,26 @@ insert into public.school_profiles (
     16,
     21,
     2,
+    11,
     '6.000 m²',
     '41.500 VA',
+    'SMKS Muara Indonesia Jakarta didirikan sebagai wujud nyata kepedulian Yayasan Pendidikan Islam Al-Chairiyah Cipinang Muara terhadap pentingnya pendidikan kejuruan yang berkualitas dan berkarakter islami bagi generasi muda. Berlokasi strategis di Jl. Cipinang Muara 3 Kav PLN, Jatinegara, Jakarta Timur, sekolah ini terus berkembang dalam mencetak lulusan terampil di bidang Manajemen Perkantoran yang siap diserap oleh dunia usaha dan dunia industri (DUDI). Dengan akreditasi A, SMKS Muara Indonesia konsisten meningkatkan mutu fasilitas, tenaga pendidik, serta kurikulum agar selalu relevan dengan perkembangan zaman dan kebutuhan bursa kerja modern.',
+    'Menjadi lembaga pendidikan kejuruan yang menghasilkan lulusan profesional, berkarakter islami, kompeten di bidangnya, serta mampu bersaing di tingkat nasional maupun global.',
+    'Menyelenggarakan pembelajaran kejuruan yang bermutu tinggi dan berbasis teknologi.|Membentuk peserta didik yang berakhlak mulia, disiplin, dan berlandaskan nilai-nilai islami.|Mengembangkan kerja sama strategis dengan dunia usaha dan dunia industri (DUDI).|Mendorong kreativitas, inovasi, dan jiwa kewirausahaan mandiri di kalangan siswa.',
+    'Kurikulum SMK Merdeka dengan sistem pembelajaran 5 hari penuh untuk membentuk lulusan yang terampil dan siap kerja.',
     'Drs. H. Ahmad Fauzi, M.Pd.',
     'Assalamu''alaikum warahmatullahi wabarakatuh.',
-    'Selamat datang di SMKS Muara Indonesia Jakarta. Kami berkomitmen untuk mendidik generasi muda yang siap bekerja, berakhlak mulia, dan kompeten di bidangnya.'
+    'Selamat datang di SMKS Muara Indonesia Jakarta. Kami menyiapkan siswa yang siap bekerja, berkarakter, dan percaya diri.',
+    '/gallery/20103774-4.jpg',
+    '[{"label": "Akreditasi", "value": "A"}, {"label": "Masa jabatan", "value": "20-"}, {"label": "Lembaga", "value": "Yayasan Al-Chairiyah"}]'::jsonb
 );
 
 -- 2. Teachers & Staff
-insert into public.teachers_staff (name, title, category, photo, order_index) values
-('Drs. H. Ahmad Fauzi, M.Pd.', 'Kepala Sekolah', 'Struktural', '/gallery/20103774-4.jpg', 1),
-('Siti Rahmawati, S.Pd.', 'Wakakurikulum', 'Produktif', '/gallery/20103774-5.jpg', 2),
-('Budi Santoso, S.E.', 'Guru Produktif Perkantoran', 'Produktif', '/gallery/20103774-6.jpg', 3),
-('Dewi Lestari, S.Pd.', 'Staf Administrasi & Layanan', 'Normada', '/gallery/20103774-4.jpg', 4);
+insert into public.teachers_staff (name, title, category, photo, description, order_index) values
+('Drs. H. Ahmad Fauzi, M.Pd.', 'Kepala Sekolah', 'Struktural', '/gallery/20103774-4.jpg', 'Memimpin arah dan mutu pendidikan sekolah.', 1),
+('Siti Rahmawati, S.Pd.', 'Wakakurikulum', 'Produktif', '/gallery/20103774-5.jpg', 'Mengelola kurikulum dan kegiatan belajar mengajar.', 2),
+('Budi Santoso, S.E.', 'Guru Produktif Perkantoran', 'Produktif', '/gallery/20103774-6.jpg', 'Praktisi ahli administrasi dan digital office.', 3),
+('Dewi Lestari, S.Pd.', 'Staf Administrasi & Layanan', 'Normada', '/gallery/20103774-4.jpg', 'Mendukung kelancaran operasional harian sekolah.', 4);
 
 -- 3. Facilities
 insert into public.facilities (name, description, capacity, image, order_index) values
@@ -50,12 +64,14 @@ insert into public.facilities (name, description, capacity, image, order_index) 
 
 -- 4. Extracurriculars
 insert into public.extracurriculars (name, description, schedule, icon_name, order_index) values
-('Rohis / IPDA', 'Kajian keislaman dan pembiasaan akhlak di lingkungan sekolah.', 'Latihan rutin mingguan', 'BookOpen', 1),
+('Rohis / IPDA', 'Kajian keislaman dan pembiasaan akhlak di lingkungan kerja.', 'Latihan rutin mingguan', 'BookOpen', 1),
 ('Pramuka', 'Pembentukan kedisiplinan, kemandirian, dan kepemimpinan siswa.', 'Latihan rutin mingguan', 'ShieldCheck', 2),
 ('PMR', 'Keterampilan pertolongan pertama dan kegiatan sosial kemasyarakatan.', 'Latihan rutin mingguan', 'HeartHandshake', 3),
 ('Pencak Silat', 'Pembinaan fisik, keberanian, dan sportivitas lewat seni bela diri.', '2x latihan per minggu', 'Users', 4),
 ('Futsal', 'Pembinaan teknik dan strategi bermain beregu untuk tim sekolah.', '2x latihan per minggu', 'Goal', 5),
-('Basket', 'Latihan fisik, kerja sama tim, dan pengembangan mental yang sehat.', '2x latihan per minggu', 'Dumbbell', 6);
+('Basket', 'Latihan fisik, kerja sama tim, dan pengembangan mental yang sehat.', '2x latihan per minggu', 'Dumbbell', 6),
+('Kaligrafi', 'Keterampilan menulis Arab sebagai mutu menulis yang terampil.', '1x latihan per minggu', 'Palette', 7),
+('Choir & Marching Band', 'Latihan vokal dan ansambel musik untuk memperkaya seni sekolah.', '1x latihan per minggu', 'Music', 8);
 
 -- 5. Achievements
 insert into public.achievements (title, category, year, description, image) values
@@ -65,32 +81,39 @@ insert into public.achievements (title, category, year, description, image) valu
 ('Juara 3 Kompetisi Futsal Pelajar se-Jakarta Timur', 'Non-Akademik', '2025', 'Turnamen futsal antar SMK se-Jakarta Timur.', '/gallery/20103774-4.jpg');
 
 -- 6. Creative Space
-insert into public.creative_space (title, author, description, image) values
-('Inovasi Arsip Digital Perkantoran', 'Siswa Kelas XII MP', 'Sistem pengarsipan dokumen berbasis web yang dikembangkan sebagai proyek akhir.', '/gallery/20103774-4.jpg'),
-('Pameran Kewirausahaan Siswa', 'Siswa Kelas XI MP', 'Pameran produk wirausaha mandiri hasil praktik mata pelajaran produktif.', '/gallery/20103774-5.jpg'),
-('Buletin & Majalah Dinding Sekolah', 'Tim Jurnalistik Siswa', 'Kumpulan karya tulis, puisi, dan artikel opini kreatif karya siswa.', '/gallery/20103774-6.jpg');
+insert into public.creative_space (title, author, category, description, image) values
+('Inovasi Arsip Digital Perkantoran', 'Siswa Kelas XII MP', 'Proyek Siswa', 'Sistem pengarsipan dokumen berbasis web yang dikembangkan oleh siswa kelas XII sebagai proyek akhir.', '/gallery/20103774-4.jpg'),
+('Pameran Kewirausahaan Siswa', 'Siswa Kelas XI MP', 'Kreativitas', 'Pameran produk wirausaha mandiri hasil praktik mata pelajaran kewirausahaan dan administrasi bisnis.', '/gallery/20103774-5.jpg'),
+('Buletin & Majalah Dinding Sekolah', 'Tim Jurnalistik Siswa', 'Jurnalistik', 'Kumpulan karya tulis, puisi, dan artikel opini karya tim jurnalistik siswa SMKS Muara Indonesia.', '/gallery/20103774-6.jpg');
 
 -- 7. Posts
 insert into public.posts (title, slug, category, excerpt, content, image, is_featured, published_at) values
-('Pendaftaran PPDB Tahun Ajaran 2026/2027 Telah Dibuka', 'pendaftaran-ppdb-2026-2027', 'PPDB', 'Pendaftaran peserta didik baru telah dibuka untuk tahun ajaran 2026/2027. Kuota terbatas.', 'Pendaftaran peserta didik baru telah dibuka untuk tahun ajaran 2026/2027. Kuota terbatas dan dapat diisi lebih awal melalui pendaftaran online atau langsung ke sekolah.', '/gallery/20103774-4.jpg', true, now()),
-('Siswa SMKS Muara Indonesia Raih Juara Lomba Keterampilan', 'siswa-raih-juara-lomba-keterampilan', 'Prestasi', 'Tim Manajemen Perkantoran meraih juara pada lomba keterampilan administrasi.', 'Tim Manajemen Perkantoran meraih juara pada lomba keterampilan administrasi perkantoran tingkat nasional.', '/gallery/20103774-5.jpg', false, now() - interval '2 days'),
-('Workshop Teknologi Perkantoran Digital', 'workshop-teknologi-perkantoran-digital', 'Kegiatan', 'Praktisi perkantoran digital berbagi penggunaan tools terbaru.', 'Praktisi perkantoran digital berbagi penggunaan tools terbaru bagi siswa kelas XI.', '/gallery/20103774-6.jpg', false, now() - interval '5 days');
+('Pendaftaran PPDB Tahun Ajaran 2026/2027 Telah Dibuka', 'pendaftaran-ppdb-2026-2027', 'PPDB', 'Pendaftaran peserta didik baru telah dibuka untuk tahun ajaran 2026/2027. Kuota terbatas dan dapat diisi lebih awal melalui pendaftaran online atau langsung ke sekolah.', 'Pendaftaran peserta didik baru telah dibuka untuk tahun ajaran 2026/2027. Kuota terbatas dan dapat diisi lebih awal melalui pendaftaran online atau langsung ke sekolah.', '/gallery/20103774-4.jpg', true, '2026-10-15 00:00:00+00'),
+('Siswa SMKS Muara Indonesia Raih Juara Lomba Keterampilan', 'siswa-raih-juara-lomba-keterampilan', 'Prestasi', 'Tim Manajemen Perkantoran meraih juara pada lomba keterampilan administrasi perkantoran tingkat nasional.', 'Tim Manajemen Perkantoran meraih juara pada lomba keterampilan administrasi perkantoran tingkat nasional.', '/gallery/20103774-5.jpg', false, '2026-10-02 00:00:00+00'),
+('Workshop Teknologi Perkantoran Digital', 'workshop-teknologi-perkantoran-digital', 'Kegiatan', 'Praktisi perkantoran digital berbagi penggunaan tools terbaru bagi siswa kelas XI.', 'Praktisi perkantoran digital berbagi penggunaan tools terbaru bagi siswa kelas XI.', '/gallery/20103774-6.jpg', false, '2026-09-20 00:00:00+00'),
+('Pengambilan Rapor dan Konsultasi Wali Murid', 'pengambilan-rapor-dan-konsultasi-wali-murid', 'Informasi', 'Pengambilan rapor dilaksanakan serentak pada 27 September 2026. Wali murid dapat berkonsultasi dengan wali kelas.', 'Pengambilan rapor dilaksanakan serentak pada 27 September 2026. Wali murid dapat berkonsultasi dengan wali kelas pada jam yang telah ditentukan.', '/gallery/20103774-4.jpg', false, '2026-09-12 00:00:00+00');
 
--- 8. Galleries
+-- 8. Agendas
+insert into public.agendas (title, date, time, location, description, order_index) values
+('Ujian Tengah Semester (UTS) Gasal', '15 - 20 November 2026', '07.30 - 13.00 WIB', 'Ruang Kelas SMKS Muara Indonesia', 'Ujian Tengah Semester Gasal tahun ajaran 2026/2027.', 1),
+('Workshop Kearsipan Digital Bersama Industri', '5 Desember 2026', '09.00 - selesai', 'Aula Sekolah', 'Workshop dan pelatihan langsung bersama praktisi dunia kerja.', 2),
+('Penerimaan Rapor Semester Gasal', '20 Desember 2026', '08.00 - 11.30 WIB', 'Masing-masing Kelas', 'Pembagian hasil belajar siswa semester gasal.', 3);
+
+-- 9. Galleries
 insert into public.galleries (title, category, image_url, order_index) values
-('Suasana Kegiatan Belajar Mengajar', 'Akademik', '/gallery/20103774-4.jpg', 1),
-('Praktik Laboratorium Komputer', 'Fasilitas', '/gallery/20103774-5.jpg', 2),
-('Kegiatan Ekstrakurikuler Siswa', 'Kesiswaan', '/gallery/20103774-6.jpg', 3);
+('Suasana kegiatan SMKS Muara Indonesia Jakarta', 'Kegiatan Belajar', '/gallery/20103774-4.jpg', 1),
+('Aktivitas siswa SMKS Muara Indonesia Jakarta', 'Aktivitas Siswa', '/gallery/20103774-5.jpg', 2),
+('Lingkungan sekolah SMKS Muara Indonesia Jakarta', 'Lingkungan Sekolah', '/gallery/20103774-6.jpg', 3);
 
--- 9. Documents
+-- 10. Documents
 insert into public.documents (title, file_size, file_url, download_count) values
 ('Brosur PPDB 2026/2027', '2.4 MB', '#', 120),
 ('Formulir Pendaftaran Siswa Baru', '1.1 MB', '#', 85),
 ('Kalender Akademik Tahun Ajaran 2026/2027', '1.8 MB', '#', 64),
 ('Panduan Tata Tertib Sekolah', '1.5 MB', '#', 42);
 
--- 10. Testimonials
+-- 11. Testimonials (Website real data - 3 item generik)
 insert into public.testimonials (name, role, content, photo, rating, is_featured) values
-('Rian Hidayat', 'Alumni TKJ Angkatan 2024', 'Bersekolah di SMKS Muara Indonesia memberikan saya skill praktik yang sangat relevan dengan dunia kerja saat ini. Langsung diterima bekerja setelah lulus!', '/gallery/20103774-4.jpg', 5, true),
-('Ibu Siti Aminah', 'Orang Tua Siswa Kelas XII', 'Fasilitas sekolah lengkap dan tenaga pendidik sangat ramah serta profesional dalam membimbing anak-anak kami.', '/gallery/20103774-5.jpg', 5, true),
-('Dewi Anggraini', 'Alumni MP Angkatan 2023', 'Banyak ilmu administrasi perkantoran modern yang saya pelajari dan sangat berguna di kantor tempat saya bekerja sekarang.', '/gallery/20103774-6.jpg', 5, false);
+('Nama Siswa', 'Alumni Manajemen Perkantoran', 'Belajar di SMKS Muara Indonesia membekali saya keterampilan perkantoran yang langsung terpakai saat bekerja.', '/gallery/20103774-4.jpg', 5, true),
+('Nama Orang Tua', 'Wali Murid', 'Guru-gurunya komunikatif dan lingkungan sekolahnya mendukung pembentukan karakter anak.', '/gallery/20103774-5.jpg', 5, true),
+('Nama Siswa', 'Siswa Kelas XI', 'Fasilitas lab dan praktiknya membantu saya memahami materi administrasi perkantoran dengan lebih mudah.', '/gallery/20103774-6.jpg', 4, true);

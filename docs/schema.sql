@@ -1,7 +1,7 @@
 -- Enable UUID extension
 create extension if not exists "uuid-ossp";
 
--- 1. School Profiles (Identitas & Statistik Sekolah)
+-- 1. School Profiles (Identitas, Statistik, Sejarah, Visi Misi Sekolah)
 create table public.school_profiles (
     id uuid default uuid_generate_v4() primary key,
     school_name text not null default 'SMKS Muara Indonesia Jakarta',
@@ -10,16 +10,22 @@ create table public.school_profiles (
     address text,
     phone text,
     email text,
-    total_students int default 0,
-    total_teachers int default 0,
+    total_students int default 318,
+    total_teachers int default 16,
     total_classrooms int default 21,
     total_laboratories int default 2,
+    total_study_groups int default 11,
     land_area text default '6.000 m²',
     electrical_power text default '41.500 VA',
-    principal_name text,
-    principal_greeting text,
+    history text,
+    vision text,
+    mission text,
+    curriculum_description text,
+    principal_name text default 'Drs. H. Ahmad Fauzi, M.Pd.',
+    principal_greeting text default 'Assalamu''alaikum warahmatullahi wabarakatuh.',
     principal_message text,
     principal_photo text,
+    principal_facts jsonb,
     created_at timestamp with time zone default timezone('utc'::text, now()) not null,
     updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
@@ -31,6 +37,7 @@ create table public.teachers_staff (
     title text not null,
     category text not null,
     photo text,
+    description text,
     order_index int default 0,
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
@@ -74,12 +81,13 @@ create table public.creative_space (
     id uuid default uuid_generate_v4() primary key,
     title text not null,
     author text,
+    category text,
     description text,
     image text,
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
--- 7. Posts (Berita, Artikel, & Agenda Kegiatan)
+-- 7. Posts (Berita, Artikel, & Informasi)
 create table public.posts (
     id uuid default uuid_generate_v4() primary key,
     title text not null,
@@ -93,7 +101,19 @@ create table public.posts (
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
--- 8. Galleries (Galeri Foto Dokumentasi)
+-- 8. Agendas (Agenda Kegiatan Sekolah)
+create table public.agendas (
+    id uuid default uuid_generate_v4() primary key,
+    title text not null,
+    date text not null,
+    time text not null,
+    location text not null,
+    description text,
+    order_index int default 0,
+    created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+-- 9. Galleries (Galeri Foto Dokumentasi)
 create table public.galleries (
     id uuid default uuid_generate_v4() primary key,
     title text not null,
@@ -103,7 +123,7 @@ create table public.galleries (
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
--- 9. Documents & Downloads (Dokumen & Unduhan Resmi)
+-- 10. Documents & Downloads (Dokumen & Unduhan Resmi)
 create table public.documents (
     id uuid default uuid_generate_v4() primary key,
     title text not null,
@@ -113,7 +133,7 @@ create table public.documents (
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
--- 10. Testimonials (Testimoni Alumni & Orang Tua)
+-- 11. Testimonials (Testimoni Alumni, Orang Tua, Siswa)
 create table public.testimonials (
     id uuid default uuid_generate_v4() primary key,
     name text not null,
@@ -133,6 +153,7 @@ alter table public.extracurriculars enable row level security;
 alter table public.achievements enable row level security;
 alter table public.creative_space enable row level security;
 alter table public.posts enable row level security;
+alter table public.agendas enable row level security;
 alter table public.galleries enable row level security;
 alter table public.documents enable row level security;
 alter table public.testimonials enable row level security;
@@ -145,6 +166,7 @@ create policy "Public Read extracurriculars" on public.extracurriculars for sele
 create policy "Public Read achievements" on public.achievements for select using (true);
 create policy "Public Read creative_space" on public.creative_space for select using (true);
 create policy "Public Read posts" on public.posts for select using (true);
+create policy "Public Read agendas" on public.agendas for select using (true);
 create policy "Public Read galleries" on public.galleries for select using (true);
 create policy "Public Read documents" on public.documents for select using (true);
 create policy "Public Read testimonials" on public.testimonials for select using (true);
@@ -157,6 +179,7 @@ create policy "Admin All extracurriculars" on public.extracurriculars for all us
 create policy "Admin All achievements" on public.achievements for all using (auth.role() = 'authenticated');
 create policy "Admin All creative_space" on public.creative_space for all using (auth.role() = 'authenticated');
 create policy "Admin All posts" on public.posts for all using (auth.role() = 'authenticated');
+create policy "Admin All agendas" on public.agendas for all using (auth.role() = 'authenticated');
 create policy "Admin All galleries" on public.galleries for all using (auth.role() = 'authenticated');
 create policy "Admin All documents" on public.documents for all using (auth.role() = 'authenticated');
 create policy "Admin All testimonials" on public.testimonials for all using (auth.role() = 'authenticated');
