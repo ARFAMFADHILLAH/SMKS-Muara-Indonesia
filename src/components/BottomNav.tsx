@@ -55,11 +55,11 @@ export default function BottomNav() {
         <a
           key={item.href}
           href={item.href}
-          className={`bottom-nav-item ${activeId === item.href.slice(1) ? "active" : ""}`}
+          className={`bottom-nav-item ${activeId === item.href.slice(1) ? "active" : ""} flex-1 min-w-0`}
           aria-current={activeId === item.href.slice(1) ? "page" : undefined}
         >
-          <item.icon className="h-5 w-5" aria-hidden="true" />
-          <span className="text-[10px] font-medium">{item.label}</span>
+          <item.icon className="h-5 w-5 mx-auto" aria-hidden="true" />
+          <span className="text-[10px] font-medium truncate">{item.label}</span>
         </a>
       ))}
     </nav>
