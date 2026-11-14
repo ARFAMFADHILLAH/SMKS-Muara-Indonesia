@@ -45,7 +45,9 @@ export default function Denah3DSection() {
                 title="Denah 3D SMKS Muara Indonesia Jakarta"
                 className="w-full h-full border-0"
                 allowFullScreen
-                sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-modals"
+                allow="accelerometer; gyroscope; touch"
+                loading="lazy"
               />
               {loading && (
                 <div className="absolute inset-0 flex items-center justify-center bg-white/95 backdrop-blur-sm z-10 transition-opacity duration-300 rounded-2xl">
