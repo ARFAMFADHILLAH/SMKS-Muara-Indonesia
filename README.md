@@ -1,5 +1,9 @@
 # SMKS Muara Indonesia Jakarta — Company Profile
 
+<p align="center">
+  <img src="public/logo/logo-smks-muara-indonesia-removebg-preview.png" alt="Logo SMKS Muara Indonesia Jakarta" width="150" />
+</p>
+
 Website profil dan landing page **SMKS Muara Indonesia Jakarta**, sekolah menengah kejuruan swasta terakreditasi A di Jatinegara, Jakarta Timur. Situs ini menyajikan profil sekolah, sapaan kepala sekolah, program keahlian, fasilitas, kegiatan ekstrakurikuler, galeri kegiatan, berita dan informasi PPDB, testimoni, serta informasi kontak dan lokasi dalam satu halaman yang bersih dan responsif.
 
 Dibangun dengan **Next.js 14 (App Router) + React 18 + TypeScript + Tailwind CSS 3**, dengan animasi ringan (fade-up & count-up), navbar dropdown, carousel galeri, dan peta lokasi interaktif.
