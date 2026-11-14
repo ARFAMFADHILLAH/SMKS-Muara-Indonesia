@@ -10,6 +10,16 @@ export async function getTeachersStaff() {
   return data || [];
 }
 
+export async function getTeacherBySlug(slug: string) {
+  const { data } = await supabase.from("teachers_staff").select("*").eq("slug", slug).single();
+  return data;
+}
+
+export async function getAllTeacherSlugs() {
+  const { data } = await supabase.from("teachers_staff").select("slug").not("slug", "is", null);
+  return data?.map(d => d.slug).filter(Boolean) || [];
+}
+
 export async function getFacilities() {
   const { data } = await supabase.from("facilities").select("*").order("order_index", { ascending: true });
   return data || [];

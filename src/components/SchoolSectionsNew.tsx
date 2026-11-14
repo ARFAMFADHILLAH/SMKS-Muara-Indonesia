@@ -118,8 +118,19 @@ export default async function SchoolSections() {
                   </div>
                   <div className="p-6 flex flex-col flex-grow">
                     <h3 className="font-semibold text-slate-900 text-base mb-1">{item.name}</h3>
-                    <p className="text-xs font-medium text-emerald-700 uppercase tracking-wider mb-3">{item.title}</p>
-                    <p className="text-sm text-slate-600 leading-relaxed mt-auto">{item.description}</p>
+                    <p className="text-xs font-medium text-emerald-700 uppercase tracking-wider mb-1">{item.title}</p>
+                    {item.nip && (
+                      <p className="text-xs text-slate-500 mb-3">{item.nip}</p>
+                    )}
+                    <p className="text-sm text-slate-600 leading-relaxed mt-auto mb-4 line-clamp-2">{item.description}</p>
+                    {item.slug && (
+                      <a
+                        href={`/guru/${item.slug}`}
+                        className="inline-flex items-center justify-center gap-1.5 w-full px-4 py-2 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition-colors"
+                      >
+                        Lihat Profil Lengkap
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}

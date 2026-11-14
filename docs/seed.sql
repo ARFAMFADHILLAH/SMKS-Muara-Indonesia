@@ -58,11 +58,35 @@ insert into public.school_profiles (
 );
 
 -- 2. Teachers & Staff
-insert into public.teachers_staff (name, title, category, photo, description, order_index) values
-('Drs. H. Ahmad Fauzi, M.Pd.', 'Kepala Sekolah', 'Struktural', '/gallery/20103774-4.jpg', 'Memimpin arah dan mutu pendidikan sekolah.', 1),
-('Siti Rahmawati, S.Pd.', 'Wakakurikulum', 'Produktif', '/gallery/20103774-5.jpg', 'Mengelola kurikulum dan kegiatan belajar mengajar.', 2),
-('Budi Santoso, S.E.', 'Guru Produktif Perkantoran', 'Produktif', '/gallery/20103774-6.jpg', 'Praktisi ahli administrasi dan digital office.', 3),
-('Dewi Lestari, S.Pd.', 'Staf Administrasi & Layanan', 'Normada', '/gallery/20103774-4.jpg', 'Mendukung kelancaran operasional harian sekolah.', 4);
+insert into public.teachers_staff (name, title, category, photo, description, order_index, slug, bio, education, experience, social_media, nip) values
+('Drs. H. Ahmad Fauzi, M.Pd.', 'Kepala Sekolah', 'Struktural', '/gallery/20103774-4.jpg', 'Memimpin arah dan mutu pendidikan sekolah.', 1,
+'drs-h-ahmad-fauzi-mpd',
+'Memiliki pengalaman lebih dari 20 tahun di dunia pendidikan. Pernah menjabat sebagai Wakasek Kurikulum dan Guru BK sebelum ditunjuk sebagai Kepala Sekolah pada tahun 2015. Beliau aktif dalam pengembangan kurikulum SMK Merdeka dan kerjasama dengan Dunia Usaha/Dunia Industri (DUDI).',
+'S1 Pendidikan Administrasi Perkantoran (UNJ), S2 Manajemen Pendidikan (UNJ)',
+'Kepala Sekolah SMKS Muara Indonesia (2015-sekarang), Wakasek Kurikulum (2010-2015), Guru BK (2005-2010)',
+'[{"platform": "linkedin", "url": "https://linkedin.com/in/ahmadfauzi"}, {"platform": "email", "url": "mailto:kepsek@smksmi.sch.id"}]'::jsonb,
+'NIP-001'),
+('Siti Rahmawati, S.Pd.', 'Wakakurikulum', 'Produktif', '/gallery/20103774-5.jpg', 'Mengelola kurikulum dan kegiatan belajar mengajar.', 2,
+'siti-rahmawati-spd',
+'Pendidik berpengalaman di bidang administrasi perkantoran. Memiliki dedikasi tinggi dalam pengembangan pembelajaran berbasis proyek dan penilaian otentik. Aktif sebagai narasumber workshop kurikulum merdeka tingkat provinsi.',
+'S1 Pendidikan Administrasi Perkantoran (UNJ), Sertifikasi Pendidik',
+'Wakasek Kurikulum SMKS Muara Indonesia (2018-sekarang), Guru Produktif Administrasi Perkantoran (2012-2018)',
+'[{"platform": "linkedin", "url": "https://linkedin.com/in/sitirahmawati"}, {"platform": "email", "url": "mailto:wakakurikulum@smksmi.sch.id"}]'::jsonb,
+'NIP-002'),
+('Budi Santoso, S.E.', 'Guru Produktif Perkantoran', 'Produktif', '/gallery/20103774-6.jpg', 'Praktisi ahli administrasi dan digital office.', 3,
+'budi-santoso-se',
+'Praktisi administrasi perkantoran dengan background keuangan. Mengajar mata pelajaran Administrasi Perkantoran Modern, Korespondensi, dan Teknologi Perkantoran. Memiliki sertifikasi Microsoft Office Specialist (MOS) dan Google Workspace.',
+'S1 Akuntansi (Universitas Trisakti), Sertifikasi MOS Master, Google Workspace Certified',
+'Guru Produktif SMKS Muara Indonesia (2016-sekarang), Staf Administrasi PT. XYZ (2012-2016)',
+'[{"platform": "linkedin", "url": "https://linkedin.com/in/budisantoso"}, {"platform": "instagram", "url": "https://instagram.com/budi.santoso"}, {"platform": "email", "url": "mailto:budi.santoso@smksmi.sch.id"}]'::jsonb,
+'NIP-003'),
+('Dewi Lestari, S.Pd.', 'Staf Administrasi & Layanan', 'Normada', '/gallery/20103774-4.jpg', 'Mendukung kelancaran operasional harian sekolah.', 4,
+'dewi-lestari-spd',
+'Tenaga kependidikan yang teliti dan service-oriented. Bertanggung jawab pada administrasi kepegawaian, layanan orang tua/wali murid, dan pengelolaan data siswa. Memiliki kemampuan komunikasi yang baik dan menguasai sistem informasi sekolah.',
+'D3 Administrasi Negara (STAN), Pelatihan Manajemen Arsip Digital',
+'Staf Administrasi SMKS Muara Indonesia (2019-sekarang), Admin Kepegawaian SMA Negeri 12 Jakarta (2016-2019)',
+'[{"platform": "email", "url": "mailto:dewi.lestari@smksmi.sch.id"}]'::jsonb,
+'NIP-004');
 
 -- 3. Facilities
 insert into public.facilities (name, description, capacity, image, order_index) values

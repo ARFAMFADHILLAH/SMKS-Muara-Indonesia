@@ -43,6 +43,12 @@ create table public.teachers_staff (
     photo text,
     description text,
     order_index int default 0,
+    slug text unique,
+    bio text,
+    education text,
+    experience text,
+    social_media jsonb,
+    nip text,
     created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 

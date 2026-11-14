@@ -38,6 +38,12 @@ export type TeacherStaff = {
   photo: string | null;
   description: string | null;
   order_index: number;
+  slug: string | null;
+  bio: string | null;
+  education: string | null;
+  experience: string | null;
+  social_media: { platform: string; url: string }[] | null;
+  nip: string | null;
   created_at: string;
 };
 
