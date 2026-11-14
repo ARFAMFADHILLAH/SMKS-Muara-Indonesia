@@ -440,7 +440,7 @@ export default async function Home() {
             </a>
           </div>
           <p className="order-3 md:order-none text-center md:text-right">
-            &copy; {new Date().getFullYear()} Yayasan Pendidikan Islam Al-Chairiyah Cipinang Muara. Hak Cipta Dilindungi.
+            &copy; {new Date().getFullYear()} Powered By HIMAKOM. Hak Cipta Dilindungi.
           </p>
         </div>
       </footer>
