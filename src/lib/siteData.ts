@@ -17,12 +17,14 @@ export type NavItem = {
   label: string;
   href: string;
   desc?: string;
+  external?: boolean;
 };
 
 export type NavEntry = {
   label: string;
   href?: string;
   items?: NavItem[];
+  external?: boolean;
 };
 
 /**
@@ -57,14 +59,18 @@ export const navEntries: NavEntry[] = [
       { label: "Agenda Kegiatan", href: "#agenda", desc: "Kalender kegiatan sekolah" },
       { label: "Galeri Dokumentasi", href: "#galeri", desc: "Potret kegiatan dan lingkungan" },
       { label: "Dokumen dan Unduhan", href: "#dokumen", desc: "Brosur, formulir dan berkas resmi" },
-      { label: "Denah 3D", href: "#denah-3d", desc: "Diorama 3D interaktif tata ruang sekolah" },
+      { label: "Denah 3D", href: "/denah-3d", desc: "Diorama 3D interaktif tata ruang sekolah", external: true },
     ],
   },
   { label: "Kontak", href: "#kontak" },
 ];
 
 export const allNavAnchors: string[] = navEntries.flatMap((entry) =>
-  entry.items ? entry.items.map((item) => item.href) : entry.href ? [entry.href] : []
+  entry.items
+    ? entry.items.filter((item) => !item.external).map((item) => item.href)
+    : entry.href && !entry.external
+    ? [entry.href]
+    : []
 );
 
 export type Principal = {

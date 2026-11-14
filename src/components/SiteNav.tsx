@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { allNavAnchors, navEntries, type NavEntry } from "@/lib/siteData";
+import { allNavAnchors, navEntries, type NavEntry, type NavItem } from "@/lib/siteData";
 
 export default function SiteNav() {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -62,6 +62,13 @@ export default function SiteNav() {
     closeTimer.current = setTimeout(() => setOpenGroup(null), 140);
   };
 
+  const getLinkProps = (item: NavItem) => {
+    if (item.external) {
+      return { target: "_blank" as const, rel: "noopener noreferrer" as const };
+    }
+    return { target: "_self" as const, rel: undefined };
+  };
+
   return (
     <nav className="nav" ref={navRef}>
       <div className="nav-inner">
@@ -106,30 +113,35 @@ export default function SiteNav() {
                 {openGroup === entry.label && (
                   <div className="nav-dropdown-panel">
                     <ul className="w-64 border border-slate-200/70 bg-white py-2 shadow-lg">
-                      {entry.items.map((item) => (
-                        <li key={item.href}>
-                          <a
-                            href={item.href}
-                            onClick={() => setOpenGroup(null)}
-                            className={`block px-4 py-2.5 transition-colors hover:bg-slate-50 ${
-                              isActive(item.href) ? "bg-slate-50" : ""
-                            }`}
-                          >
-                            <span
-                              className={`block text-sm font-medium ${
-                                isActive(item.href) ? "text-emerald-700" : "text-slate-900"
+                      {entry.items.map((item) => {
+                        const linkProps = getLinkProps(item);
+                        return (
+                          <li key={item.href}>
+                            <a
+                              href={item.href}
+                              target={linkProps.target}
+                              rel={linkProps.rel}
+                              onClick={() => !item.external && setOpenGroup(null)}
+                              className={`block px-4 py-2.5 transition-colors hover:bg-slate-50 ${
+                                isActive(item.href) ? "bg-slate-50" : ""
                               }`}
                             >
-                              {item.label}
-                            </span>
-                            {item.desc && (
-                              <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
-                                {item.desc}
+                              <span
+                                className={`block text-sm font-medium ${
+                                  isActive(item.href) ? "text-emerald-700" : "text-slate-900"
+                                }`}
+                              >
+                                {item.label}
                               </span>
-                            )}
-                          </a>
-                        </li>
-                      ))}
+                              {item.desc && (
+                                <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                                  {item.desc}
+                                </span>
+                              )}
+                            </a>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 )}
@@ -138,6 +150,8 @@ export default function SiteNav() {
               <a
                 key={entry.href}
                 href={entry.href}
+                target={entry.external ? "_blank" : "_self"}
+                rel={entry.external ? "noopener noreferrer" : undefined}
                 className={`nav-link ${isActive(entry.href) ? "nav-link-active" : ""}`}
               >
                 {entry.label}
