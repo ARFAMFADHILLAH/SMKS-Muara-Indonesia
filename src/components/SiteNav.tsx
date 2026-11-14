@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { allNavAnchors, navEntries, type NavEntry } from "@/lib/siteData";
 
 export default function SiteNav() {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const [activeId, setActiveId] = useState("beranda");
   const navRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -17,7 +15,6 @@ export default function SiteNav() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpenGroup(null);
-        setMobileOpen(false);
       }
     };
     const onPointerDown = (e: MouseEvent) => {
@@ -30,13 +27,6 @@ export default function SiteNav() {
       document.removeEventListener("mousedown", onPointerDown);
     };
   }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
 
   useEffect(() => {
     const sections = allNavAnchors.map((href) => document.getElementById(href.slice(1))).filter(
@@ -72,16 +62,10 @@ export default function SiteNav() {
     closeTimer.current = setTimeout(() => setOpenGroup(null), 140);
   };
 
-  const closeAll = () => {
-    setOpenGroup(null);
-    setMobileOpen(false);
-    setMobileGroup(null);
-  };
-
   return (
     <nav className="nav" ref={navRef}>
       <div className="nav-inner">
-        <a href="#beranda" className="flex items-center gap-2" onClick={closeAll}>
+        <a href="#beranda" className="flex items-center gap-2">
           <Image
             src="/logo/logo-smks-muara-indonesia-removebg-preview.png"
             alt="Logo SMKS Muara Indonesia Jakarta"
@@ -91,9 +75,6 @@ export default function SiteNav() {
           />
           <span className="text-sm font-semibold tracking-tight text-slate-900 xl:text-base">
             SMKS MUARA INDONESIA JAKARTA
-          </span>
-          <span className="text-sm font-semibold tracking-tight text-slate-900 xl:hidden">
-            SMKS Muara Indonesia
           </span>
         </a>
 
@@ -169,74 +150,8 @@ export default function SiteNav() {
           <a href="#kontak" className="btn-gold hidden sm:inline-flex">
             Daftar Sekarang (PPDB)
           </a>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            className="inline-flex h-9 w-9 items-center justify-center border border-slate-300 text-slate-900 transition-colors hover:bg-slate-50 lg:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
-
-      {mobileOpen && (
-        <div className="nav-drawer lg:hidden">
-          <nav className="container py-4">
-            {navEntries.map((entry) =>
-              entry.items ? (
-                <div key={entry.label} className="border-b border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => setMobileGroup(mobileGroup === entry.label ? null : entry.label)}
-                    aria-expanded={mobileGroup === entry.label}
-                    className="flex w-full items-center justify-between py-3 text-left text-sm font-semibold text-slate-900"
-                  >
-                    {entry.label}
-                    <ChevronDown
-                      className={`h-4 w-4 text-slate-500 transition-transform duration-200 ${
-                        mobileGroup === entry.label ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {mobileGroup === entry.label && (
-                    <ul className="pb-3 pl-3">
-                      {entry.items.map((item) => (
-                        <li key={item.href}>
-                          <a
-                            href={item.href}
-                            onClick={closeAll}
-                            className="block py-2 text-sm text-slate-600"
-                          >
-                            {item.label}
-                            {item.desc && (
-                              <span className="mt-0.5 block text-xs text-slate-400">{item.desc}</span>
-                            )}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ) : (
-                <div key={entry.href} className="border-b border-slate-100">
-                  <a
-                    href={entry.href}
-                    onClick={closeAll}
-                    className="block py-3 text-sm font-semibold text-slate-900"
-                  >
-                    {entry.label}
-                  </a>
-                </div>
-              )
-            )}
-            <a href="#kontak" onClick={closeAll} className="btn-gold mt-4 w-full">
-              Daftar Sekarang (PPDB)
-            </a>
-          </nav>
-        </div>
-      )}
     </nav>
   );
 }
