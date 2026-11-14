@@ -23,7 +23,11 @@ insert into public.school_profiles (
     principal_greeting,
     principal_message,
     principal_photo,
-    principal_facts
+    principal_facts,
+    ppdb_wave_1,
+    ppdb_wave_2,
+    ppdb_requirements,
+    ppdb_contact
 ) values (
     'SMKS Muara Indonesia Jakarta',
     'Wujudkan masa depan karier yang profesional',
@@ -46,7 +50,11 @@ insert into public.school_profiles (
     'Assalamu''alaikum warahmatullahi wabarakatuh.',
     'Selamat datang di SMKS Muara Indonesia Jakarta. Kami menyiapkan siswa yang siap bekerja, berkarakter, dan percaya diri.',
     '/gallery/20103774-4.jpg',
-    '[{"label": "Akreditasi", "value": "A"}, {"label": "Masa jabatan", "value": "20-"}, {"label": "Lembaga", "value": "Yayasan Al-Chairiyah"}]'::jsonb
+    '[{"label": "Akreditasi", "value": "A"}, {"label": "Masa jabatan", "value": "20-"}, {"label": "Lembaga", "value": "Yayasan Al-Chairiyah"}]'::jsonb,
+    '1 Oktober - 30 November 2026',
+    '1 Desember 2026 - 15 Januari 2027',
+    'Fotokopi rapor, akta lahir, dan KK',
+    '021-8500965 (08.00-14.00 WIB)'
 );
 
 -- 2. Teachers & Staff

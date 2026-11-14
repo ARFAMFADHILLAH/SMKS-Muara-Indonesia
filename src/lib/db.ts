@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 
 export async function getSchoolProfile() {
-  const { data } = await supabase.from("school_profiles").select("*").single();
+  const { data } = await supabase.from("school_profiles").select("*").limit(1).single();
   return data;
 }
 

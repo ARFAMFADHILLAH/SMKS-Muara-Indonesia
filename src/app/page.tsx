@@ -163,13 +163,13 @@ export default async function Home() {
         </section>
 
         {/* Sejarah, Visi Misi, Dewan Guru & Staf */}
-        <await SchoolSections />
+        <SchoolSections />
 
         {/* Kepala Sekolah Section */}
-        <await PrincipalSection />
+        <PrincipalSection />
 
         {/* Kenapa Section */}
-        <section className="bg-slate-900 py-14 text-white md:py-20">
+        <section className="bg-white py-14 text-slate-900 md:py-20">
           <div className="container">
             <ScrollReveal>
               <div className="mb-10 max-w-2xl md:mb-14">
@@ -311,13 +311,13 @@ export default async function Home() {
         </section>
 
         {/* Ekstrakurikuler Section */}
-        <await ExtracurricularSection />
+        <ExtracurricularSection />
 
         {/* Prestasi Siswa Section */}
-        <await AchievementsSection />
+        <AchievementsSection />
 
         {/* Ruang Kreatif Section */}
-        <await CreativeSpaceSection />
+        <CreativeSpaceSection />
 
         {/* Galeri Section */}
         <section id="galeri" className="section">
@@ -336,13 +336,13 @@ export default async function Home() {
         </section>
 
         {/* Berita Section */}
-        <await NewsSection />
+        <NewsSection />
 
         {/* Agenda Kegiatan Section */}
-        <await AgendaSection />
+        <AgendaSection />
 
         {/* Dokumen dan Unduhan Section */}
-        <await DocumentsSection />
+        <DocumentsSection />
 
         {/* Testimoni Section */}
         <section id="testimoni" className="section">
@@ -357,7 +357,7 @@ export default async function Home() {
                   Ulasan dari siswa, alumni, dan wali murid SMKS Muara Indonesia Jakarta.
                 </p>
               </div>
-              <await Testimonials />
+              <Testimonials />
             </ScrollReveal>
           </div>
         </section>

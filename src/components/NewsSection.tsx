@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import SectionLabel from "@/components/SectionLabel";
-import { getPosts } from "@/lib/db";
+import { getPosts, getSchoolProfile } from "@/lib/db";
 
 const categoryStyle: Record<string, string> = {
   PPDB: "bg-amber-500 text-white",
@@ -25,6 +25,7 @@ function CategoryBadge({ category }: { category: string }) {
 
 export default async function NewsSection() {
   const posts = await getPosts();
+  const profile = await getSchoolProfile();
   const featured = posts.find(p => p.is_featured) || posts[0];
   const others = posts.filter(p => p.id !== featured?.id);
 
@@ -126,10 +127,10 @@ export default async function NewsSection() {
             </div>
             <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: "Gelombang 1", value: "1 Oktober - 30 November 2026" },
-                { label: "Gelombang 2", value: "1 Desember 2026 - 15 Januari 2027" },
-                { label: "Syarat Dokumen", value: "Fotokopi rapor, akta lahir, dan KK" },
-                { label: "Pendaftaran Offline", value: "021-8500965 (08.00-14.00 WIB)" },
+                { label: "Gelombang 1", value: profile?.ppdb_wave_1 || "1 Oktober - 30 November 2026" },
+                { label: "Gelombang 2", value: profile?.ppdb_wave_2 || "1 Desember 2026 - 15 Januari 2027" },
+                { label: "Syarat Dokumen", value: profile?.ppdb_requirements || "Fotokopi rapor, akta lahir, dan KK" },
+                { label: "Pendaftaran Offline", value: profile?.ppdb_contact || "021-8500965 (08.00-14.00 WIB)" },
               ].map((info) => (
                 <div key={info.label} className="flex gap-3">
                   <svg className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>

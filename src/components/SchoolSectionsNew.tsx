@@ -66,15 +66,14 @@ export default async function SchoolSections() {
               </p>
             </div>
             <div className="grid gap-8 md:grid-cols-2">
-              <div className="border border-slate-200/70 p-6 md:p-8 bg-slate-900 text-white rounded-2xl flex flex-col justify-between">
+              <div className="border border-slate-200/70 p-6 md:p-8 bg-white text-slate-900 rounded-2xl shadow-sm flex flex-col">
                 <div className="flex items-center gap-3 mb-4">
                   <Award className="h-6 w-6 text-emerald-400" />
                   <h3 className="text-xl font-semibold">Visi Sekolah</h3>
                 </div>
-                <p className="text-slate-300 leading-relaxed italic text-lg">
+                <p className="text-slate-600 leading-relaxed italic text-lg">
                   &ldquo;{profile?.vision}&rdquo;
                 </p>
-                <div className="mt-6 text-xs text-slate-400 uppercase tracking-widest">Visi Resmi Sekolah</div>
               </div>
               <div className="border border-slate-200/70 p-6 md:p-8 bg-white rounded-2xl shadow-sm">
                 <div className="flex items-center gap-3 mb-4">

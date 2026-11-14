@@ -21,14 +21,20 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
 # local env files
 .env*.local
-.env
 
 # vercel
-.vercel
+/.vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# docs sql & migration
+docs/schema.sql
+docs/seed.sql
+docs/transformasi_mysql.md
+

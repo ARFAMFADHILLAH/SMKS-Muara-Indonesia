@@ -26,6 +26,10 @@ create table public.school_profiles (
     principal_message text,
     principal_photo text,
     principal_facts jsonb,
+    ppdb_wave_1 text,
+    ppdb_wave_2 text,
+    ppdb_requirements text,
+    ppdb_contact text,
     created_at timestamp with time zone default timezone('utc'::text, now()) not null,
     updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );

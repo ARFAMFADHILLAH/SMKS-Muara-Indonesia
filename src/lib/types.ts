@@ -22,6 +22,10 @@ export type SchoolProfile = {
   principal_message: string | null;
   principal_photo: string | null;
   principal_facts: { label: string; value: string }[] | null;
+  ppdb_wave_1: string | null;
+  ppdb_wave_2: string | null;
+  ppdb_requirements: string | null;
+  ppdb_contact: string | null;
   created_at: string;
   updated_at: string;
 };
