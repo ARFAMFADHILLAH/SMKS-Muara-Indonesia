@@ -18,7 +18,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <body className={font.className}>{children}<BottomNav /></body>
+      <body className={font.className}>
+        <main className="min-h-screen pb-[calc(56px+env(safe-area-inset-bottom))]">
+          {children}
+        </main>
+        <BottomNav />
+      </body>
     </html>
   );
 }
