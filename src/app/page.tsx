@@ -25,6 +25,7 @@ import CreativeSpaceSection from "@/components/CreativeSpaceSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import DocumentsSection from "@/components/DocumentsSection";
 import AgendaSection from "@/components/AgendaSection";
+import Denah3DSection from "@/components/Denah3DSection";
 
 import { getSchoolProfile } from "@/lib/db";
 
@@ -334,6 +335,9 @@ export default async function Home() {
             </ScrollReveal>
           </div>
         </section>
+
+        {/* Denah 3D Section */}
+        <Denah3DSection />
 
         {/* Berita Section */}
         <NewsSection />

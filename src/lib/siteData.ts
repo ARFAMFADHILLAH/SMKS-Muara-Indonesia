@@ -57,6 +57,7 @@ export const navEntries: NavEntry[] = [
       { label: "Agenda Kegiatan", href: "#agenda", desc: "Kalender kegiatan sekolah" },
       { label: "Galeri Dokumentasi", href: "#galeri", desc: "Potret kegiatan dan lingkungan" },
       { label: "Dokumen dan Unduhan", href: "#dokumen", desc: "Brosur, formulir dan berkas resmi" },
+      { label: "Denah 3D", href: "#denah-3d", desc: "Diorama 3D interaktif tata ruang sekolah" },
     ],
   },
   { label: "Kontak", href: "#kontak" },

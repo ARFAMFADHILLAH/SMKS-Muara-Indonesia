@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { ArrowLeft, Linkedin, Mail, Instagram, GraduationCap, Briefcase } from "lucide-react";
+import { Linkedin, Mail, Instagram, GraduationCap, Briefcase } from "lucide-react";
 import { getTeacherBySlug, getAllTeacherSlugs } from "@/lib/db";
 import SiteNav from "@/components/SiteNav";
 import BottomNav from "@/components/BottomNav";
@@ -37,14 +37,6 @@ export default async function TeacherDetailPage({ params }: Props) {
     <div className="min-h-screen">
       <SiteNav />
       <main className="pt-16">
-        {/* Breadcrumb / Back */}
-        <div className="container py-6">
-          <a href="#guru-staf" className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900">
-            <ArrowLeft className="h-4 w-4" />
-            Kembali ke Dewan Guru & Staf
-          </a>
-        </div>
-
         {/* Hero */}
         <section className="bg-slate-50 border-b border-slate-200/70">
           <div className="container py-14 md:py-20">
