@@ -29,6 +29,9 @@ export default async function NewsSection() {
   const featured = posts.find(p => p.is_featured) || posts[0];
   const others = posts.filter(p => p.id !== featured?.id);
 
+  const safeFeatured = featured || null;
+  const safeOthers = others.slice(0, 5);
+
   return (
     <section id="berita" className="section">
       <div className="container">
@@ -51,28 +54,28 @@ export default async function NewsSection() {
 
         <ScrollReveal>
           <div className="grid gap-6 lg:grid-cols-12">
-            {featured && (
+            {safeFeatured && (
               <article className="group lg:col-span-7">
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-slate-200/70">
                   <Image
-                    src={featured.image || "/gallery/20103774-4.jpg"}
-                    alt={featured.title}
+                    src={String(safeFeatured.image || "/gallery/20103774-4.jpg")}
+                    alt={String(safeFeatured.title || "Berita")}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <CategoryBadge category={featured.category} />
+                  <CategoryBadge category={String(safeFeatured.category || "Informasi")} />
                   <span className="flex items-center gap-1.5 text-sm text-slate-500">
                     <CalendarDays className="h-4 w-4" />
-                    {new Date(featured.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    {new Date(String(safeFeatured.published_at || Date.now())).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </span>
                 </div>
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
-                  {featured.title}
+                  {String(safeFeatured.title || "")}
                 </h3>
-                <p className="mt-3 leading-relaxed text-slate-600">{featured.excerpt}</p>
+                <p className="mt-3 leading-relaxed text-slate-600">{String(safeFeatured.excerpt || "")}</p>
                 <a
                   href="#kontak"
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 underline underline-offset-4 transition-colors hover:text-emerald-700"
@@ -84,12 +87,12 @@ export default async function NewsSection() {
             )}
 
             <div className="flex flex-col gap-6 lg:col-span-5">
-              {others.slice(0, 5).map((item) => (
-                <article key={item.id} className="group flex gap-4">
+              {safeOthers.map((item, index) => (
+                <article key={String(item.id || index)} className="group flex gap-4">
                   <div className="relative h-24 w-28 shrink-0 overflow-hidden border border-slate-200/70">
                     <Image
-                      src={item.image || "/gallery/20103774-4.jpg"}
-                      alt={item.title}
+                      src={String(item.image || "/gallery/20103774-4.jpg")}
+                      alt={String(item.title || "Berita")}
                       fill
                       sizes="112px"
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
@@ -97,13 +100,13 @@ export default async function NewsSection() {
                   </div>
                   <div>
                     <div className="mb-2 flex flex-wrap items-center gap-2">
-                      <CategoryBadge category={item.category} />
-                      <span className="text-xs text-slate-500">{new Date(item.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                      <CategoryBadge category={String(item.category || "Informasi")} />
+                      <span className="text-xs text-slate-500">{new Date(String(item.published_at || Date.now())).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
                     </div>
                     <h3 className="mb-1 text-base font-semibold leading-snug text-slate-900">
-                      {item.title}
+                      {String(item.title || "")}
                     </h3>
-                    <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{item.excerpt}</p>
+                    <p className="line-clamp-2 text-sm leading-relaxed text-slate-600">{String(item.excerpt || "")}</p>
                   </div>
                 </article>
               ))}
@@ -127,10 +130,10 @@ export default async function NewsSection() {
             </div>
             <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: "Gelombang 1", value: profile?.ppdb_wave_1 || "1 Oktober - 30 November 2026" },
-                { label: "Gelombang 2", value: profile?.ppdb_wave_2 || "1 Desember 2026 - 15 Januari 2027" },
-                { label: "Syarat Dokumen", value: profile?.ppdb_requirements || "Fotokopi rapor, akta lahir, dan KK" },
-                { label: "Pendaftaran Offline", value: profile?.ppdb_contact || "021-8500965 (08.00-14.00 WIB)" },
+                { label: "Gelombang 1", value: String(profile?.ppdb_wave_1 || "1 Oktober - 30 November 2026") },
+                { label: "Gelombang 2", value: String(profile?.ppdb_wave_2 || "1 Desember 2026 - 15 Januari 2027") },
+                { label: "Syarat Dokumen", value: String(profile?.ppdb_requirements || "Fotokopi rapor, akta lahir, dan KK") },
+                { label: "Pendaftaran Offline", value: String(profile?.ppdb_contact || "021-8500965 (08.00-14.00 WIB)") },
               ].map((info) => (
                 <div key={info.label} className="flex gap-3">
                   <svg className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>

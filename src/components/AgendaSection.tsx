@@ -19,15 +19,15 @@ export default async function AgendaSection() {
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            {agendas.map((ag) => (
-              <div key={ag.id} className="border border-slate-200/70 p-6 bg-white rounded-2xl shadow-sm flex flex-col justify-between">
+            {agendas.map((ag, index) => (
+              <div key={String(ag.id || index)} className="border border-slate-200/70 p-6 bg-white rounded-2xl shadow-sm flex flex-col justify-between">
                 <div>
                   <div className="inline-block bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 mb-3 rounded-md">
-                    {ag.date}
+                    {String(ag.date || "")}
                   </div>
-                  <h3 className="font-semibold text-slate-900 text-lg mb-2">{ag.title}</h3>
-                  <p className="text-sm text-slate-600 mb-1">⏰ {ag.time}</p>
-                  <p className="text-sm text-slate-600">📍 {ag.location}</p>
+                  <h3 className="font-semibold text-slate-900 text-lg mb-2">{String(ag.title || "")}</h3>
+                  <p className="text-sm text-slate-600 mb-1">⏰ {String(ag.time || "")}</p>
+                  <p className="text-sm text-slate-600">📍 {String(ag.location || "")}</p>
                 </div>
                 <div className="border-t border-slate-100 pt-4 mt-4 text-xs font-medium text-emerald-700 uppercase tracking-wider">
                   Agenda Resmi Sekolah

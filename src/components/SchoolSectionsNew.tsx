@@ -25,7 +25,7 @@ export default async function SchoolSections() {
             </div>
             <div className="grid gap-10 pt-4 md:grid-cols-12 items-start">
               <div className="md:col-span-8 space-y-4 text-slate-600 leading-relaxed">
-                <p>{profile?.history}</p>
+                <p>{String(profile?.history || "")}</p>
               </div>
               <div className="md:col-span-4 border border-slate-200/70 p-6 bg-white shadow-sm rounded-xl">
                 <div className="flex items-center gap-3 mb-4">
@@ -72,7 +72,7 @@ export default async function SchoolSections() {
                   <h3 className="text-xl font-semibold">Visi Sekolah</h3>
                 </div>
                 <p className="text-slate-600 leading-relaxed italic text-lg">
-                  &ldquo;{profile?.vision}&rdquo;
+                  &ldquo;{String(profile?.vision || "")}&rdquo;
                 </p>
               </div>
               <div className="border border-slate-200/70 p-6 md:p-8 bg-white rounded-2xl shadow-sm">
@@ -81,7 +81,7 @@ export default async function SchoolSections() {
                   <h3 className="text-xl font-semibold text-slate-900">Misi Sekolah</h3>
                 </div>
                 <ul className="space-y-3 text-sm text-slate-600 list-disc pl-5 leading-relaxed">
-                  {profile?.mission?.split('|').map((m, i) => (
+                  {String(profile?.mission || "").split('|').map((m, i) => (
                     <li key={i}>{m}</li>
                   ))}
                 </ul>
@@ -105,24 +105,24 @@ export default async function SchoolSections() {
               </p>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {teachers.map((item) => (
-                <div key={item.id} className="border border-slate-200/70 bg-white shadow-sm overflow-hidden rounded-2xl flex flex-col">
+              {teachers.map((item, index) => (
+                <div key={String(item.id || index)} className="border border-slate-200/70 bg-white shadow-sm overflow-hidden rounded-2xl flex flex-col">
                   <div className="relative aspect-[4/3] w-full bg-slate-100">
                     <Image
-                      src={item.photo || "/gallery/20103774-4.jpg"}
-                      alt={item.name}
+                      src={String(item.photo || "/gallery/20103774-4.jpg")}
+                      alt={String(item.name || "Guru")}
                       fill
                       sizes="(max-width: 768px) 100vw, 25vw"
                       className="object-cover"
                     />
                   </div>
                   <div className="p-6 flex flex-col flex-grow">
-                    <h3 className="font-semibold text-slate-900 text-base mb-1">{item.name}</h3>
-                    <p className="text-xs font-medium text-emerald-700 uppercase tracking-wider mb-1">{item.title}</p>
+                    <h3 className="font-semibold text-slate-900 text-base mb-1">{String(item.name || "")}</h3>
+                    <p className="text-xs font-medium text-emerald-700 uppercase tracking-wider mb-1">{String(item.title || "")}</p>
                     {item.nip && (
-                      <p className="text-xs text-slate-500 mb-3">{item.nip}</p>
+                      <p className="text-xs text-slate-500 mb-3">{String(item.nip)}</p>
                     )}
-                    <p className="text-sm text-slate-600 leading-relaxed mt-auto mb-4 line-clamp-2">{item.description}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed mt-auto mb-4 line-clamp-2">{String(item.description || "")}</p>
                     {item.slug && (
                       <a
                         href={`/guru/${item.slug}`}

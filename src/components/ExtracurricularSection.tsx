@@ -34,18 +34,18 @@ export default async function ExtracurricularSection() {
 
         <ScrollReveal>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {extracurriculars.map((item) => (
+            {extracurriculars.map((item, index) => (
               <div
-                key={item.id}
+                key={String(item.id || index)}
                 className="group flex h-full flex-col border border-slate-200/70 bg-white p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm"
               >
                 <div className="mb-4 flex h-11 w-11 items-center justify-center border border-emerald-600/30 bg-emerald-600/10 text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
-                  {iconMap[item.icon_name] ? iconMap[item.icon_name]() : null}
+                  {iconMap[String(item.icon_name || "")] ? iconMap[String(item.icon_name || "")]() : null}
                 </div>
-                <h3 className="mb-2 text-base font-semibold text-slate-900">{item.name}</h3>
-                <p className="mb-4 text-sm leading-relaxed text-slate-600">{item.description}</p>
+                <h3 className="mb-2 text-base font-semibold text-slate-900">{String(item.name || "")}</h3>
+                <p className="mb-4 text-sm leading-relaxed text-slate-600">{String(item.description || "")}</p>
                 <p className="mt-auto border-t border-slate-100 pt-3 text-xs uppercase tracking-[0.15em] text-slate-500">
-                  {item.schedule}
+                  {String(item.schedule || "")}
                 </p>
               </div>
             ))}

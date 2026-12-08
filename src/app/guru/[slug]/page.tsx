@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const teacher = await getTeacherBySlug((await params).slug);
   return {
     title: teacher ? `${teacher.name} | SMKS Muara Indonesia` : "Guru & Staf",
-    description: teacher?.bio?.slice(0, 160) || "Profil guru dan staf SMKS Muara Indonesia Jakarta",
+    description: teacher && typeof teacher.bio === "string" ? teacher.bio.slice(0, 160) : "Profil guru dan staf SMKS Muara Indonesia Jakarta",
   };
 }
 
@@ -31,7 +31,7 @@ export default async function TeacherDetailPage({ params }: Props) {
 
   if (!teacher) notFound();
 
-  const socials = teacher.social_media || [];
+  const socials = Array.isArray(teacher.social_media) ? teacher.social_media : [];
 
   return (
     <div className="min-h-screen">
@@ -44,20 +44,20 @@ export default async function TeacherDetailPage({ params }: Props) {
               <div className="max-w-3xl mx-auto text-center">
                 <div className="relative w-40 h-40 mx-auto mb-6 rounded-2xl overflow-hidden bg-slate-100">
                   <Image
-                    src={teacher.photo || "/gallery/20103774-4.jpg"}
-                    alt={teacher.name}
+                    src={typeof teacher.photo === "string" ? teacher.photo : "/gallery/20103774-4.jpg"}
+                    alt={typeof teacher.name === "string" ? teacher.name : "Guru"}
                     fill
                     priority
                     className="object-cover"
                   />
                 </div>
-                <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">{teacher.name}</h1>
-                <p className="mt-2 text-lg text-emerald-700 font-medium">{teacher.title}</p>
+                  <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900">{String(teacher.name || "")}</h1>
+                <p className="mt-2 text-lg text-emerald-700 font-medium">{String(teacher.title || "")}</p>
                 {teacher.nip && (
-                  <p className="mt-1 text-sm text-slate-500">{teacher.nip}</p>
+                  <p className="mt-1 text-sm text-slate-500">{String(teacher.nip)}</p>
                 )}
                 <span className="mt-2 inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-700 rounded-full">
-                  {teacher.category}
+                  {String(teacher.category || "")}
                 </span>
               </div>
             </ScrollReveal>
@@ -74,7 +74,7 @@ export default async function TeacherDetailPage({ params }: Props) {
                   <h2 className="text-2xl font-semibold text-slate-900">Tentang</h2>
                 </div>
                 <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
-                  <p>{teacher.bio}</p>
+                    <p>{String(teacher.bio)}</p>
                 </div>
               </ScrollReveal>
             </div>
@@ -93,7 +93,7 @@ export default async function TeacherDetailPage({ params }: Props) {
                         <GraduationCap className="h-6 w-6 text-emerald-600" />
                         <h3 className="text-lg font-semibold text-slate-900">Pendidikan</h3>
                       </div>
-                      <p className="text-slate-600">{teacher.education}</p>
+                      <p className="text-slate-600">{String(teacher.education)}</p>
                     </div>
                   )}
                   {teacher.experience && (
@@ -102,7 +102,7 @@ export default async function TeacherDetailPage({ params }: Props) {
                         <Briefcase className="h-6 w-6 text-emerald-600" />
                         <h3 className="text-lg font-semibold text-slate-900">Pengalaman</h3>
                       </div>
-                      <p className="text-slate-600">{teacher.experience}</p>
+                      <p className="text-slate-600">{String(teacher.experience)}</p>
                     </div>
                   )}
                 </div>

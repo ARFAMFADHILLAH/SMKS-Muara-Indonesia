@@ -27,10 +27,11 @@ import DocumentsSection from "@/components/DocumentsSection";
 import AgendaSection from "@/components/AgendaSection";
 import Denah3DSection from "@/components/Denah3DSection";
 
-import { getSchoolProfile } from "@/lib/db";
+import { getSchoolProfile, getGalleries } from "@/lib/db";
 
 export default async function Home() {
   const profile = await getSchoolProfile();
+  const galleries = await getGalleries();
   return (
     <div className="min-h-screen">
       <SiteNav />
@@ -93,15 +94,15 @@ export default async function Home() {
             <ScrollReveal>
               <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-y border-slate-200/70 py-10 md:grid-cols-4">
                 <div>
-                  <div className="text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl">{profile?.accreditation || 'A'}</div>
+                    <div className="text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl">{String(profile?.accreditation || 'A')}</div>
                   <div className="mt-2 text-sm uppercase tracking-[0.2em] text-slate-500">Akreditasi</div>
                 </div>
                 <div>
-                  <CountUp end={profile?.total_students || 318} className="text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl" />
+                    <CountUp end={Number(profile?.total_students || 318)} className="text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl" />
                   <div className="mt-2 text-sm uppercase tracking-[0.2em] text-slate-500">Total Siswa</div>
                 </div>
                 <div>
-                  <CountUp end={profile?.total_teachers || 16} className="text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl" />
+                  <CountUp end={Number(profile?.total_teachers || 16)} className="text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl" />
                   <div className="mt-2 text-sm uppercase tracking-[0.2em] text-slate-500">Tenaga Pengajar</div>
                 </div>
                 <div>
@@ -115,26 +116,26 @@ export default async function Home() {
               <div className="mt-12 grid gap-10 md:grid-cols-12">
                 <div className="md:col-span-7">
                   <h3 className="mb-4 text-xl font-semibold text-slate-900">Tentang Sekolah</h3>
-                  <p className="leading-relaxed text-slate-600">
-                    {profile?.curriculum_description || "SMKS Muara Indonesia Jakarta menyelenggarakan pendidikan kejuruan dengan fokus pada kompetensi administrasi perkantoran modern. Siswa dibekali keterampilan praktis, karakter, dan pengalaman kerja industri agar siap bersaing di dunia kerja."}
-                  </p>
-                  <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 text-sm">
-                    <div className="border-t border-slate-200/70 pt-4">
-                      <p className="text-slate-500">NPSN</p>
-                      <p className="mt-1 font-medium text-slate-900">20103774</p>
-                    </div>
-                    <div className="border-t border-slate-200/70 pt-4">
-                      <p className="text-slate-500">Status</p>
-                      <p className="mt-1 font-medium text-slate-900">Swasta</p>
-                    </div>
-                    <div className="border-t border-slate-200/70 pt-4">
-                      <p className="text-slate-500">Telepon</p>
-                      <p className="mt-1 font-medium text-slate-900">{profile?.phone || '021-8500965'}</p>
-                    </div>
-                    <div className="border-t border-slate-200/70 pt-4">
-                      <p className="text-slate-500">Email</p>
-                      <p className="mt-1 font-medium text-slate-900">{profile?.email || 'muaraindonesia965@yahoo.co.id'}</p>
-                    </div>
+                    <p className="leading-relaxed text-slate-600">
+                      {String(profile?.curriculum_description || "SMKS Muara Indonesia Jakarta menyelenggarakan pendidikan kejuruan dengan fokus pada kompetensi administrasi perkantoran modern. Siswa dibekali keterampilan praktis, karakter, dan pengalaman kerja industri agar siap bersaing di dunia kerja.")}
+                    </p>
+                    <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 text-sm">
+                      <div className="border-t border-slate-200/70 pt-4">
+                        <p className="text-slate-500">NPSN</p>
+                        <p className="mt-1 font-medium text-slate-900">20103774</p>
+                      </div>
+                      <div className="border-t border-slate-200/70 pt-4">
+                        <p className="text-slate-500">Status</p>
+                        <p className="mt-1 font-medium text-slate-900">Swasta</p>
+                      </div>
+                      <div className="border-t border-slate-200/70 pt-4">
+                        <p className="text-slate-500">Telepon</p>
+                        <p className="mt-1 font-medium text-slate-900">{String(profile?.phone || '021-8500965')}</p>
+                      </div>
+                      <div className="border-t border-slate-200/70 pt-4">
+                        <p className="text-slate-500">Email</p>
+                        <p className="mt-1 font-medium text-slate-900">{String(profile?.email || 'muaraindonesia965@yahoo.co.id')}</p>
+                      </div>
                   </div>
                 </div>
                 <div className="md:col-span-5">
@@ -142,7 +143,7 @@ export default async function Home() {
                     <p className="mb-4 text-sm uppercase tracking-[0.2em] text-slate-500">Data Sekolah</p>
                     <ul className="divide-y divide-slate-100 text-sm">
                       {[
-                        ["Kurikulum", profile?.curriculum_description?.split(' ').slice(0, 4).join(' ') || "SMK Merdeka Manajemen Perkantoran"],
+                        ["Kurikulum", typeof profile?.curriculum_description === "string" ? profile.curriculum_description.split(' ').slice(0, 4).join(' ') : "SMK Merdeka Manajemen Perkantoran"],
                         ["Penyelenggaraan", "Sehari Penuh / 5 Hari"],
                         ["Rombongan Belajar", String(profile?.total_study_groups || 11)],
                         ["Ruang Kelas", String(profile?.total_classrooms || 21)],
@@ -151,8 +152,8 @@ export default async function Home() {
                         ["Daya Listrik", profile?.electrical_power || "41.500 VA"],
                       ].map(([label, value], i) => (
                         <li key={i} className="flex items-start justify-between gap-4 py-3">
-                          <span className="text-slate-500">{label}</span>
-                          <span className="text-right font-medium text-slate-900">{value}</span>
+                            <span className="text-slate-500">{String(label)}</span>
+                            <span className="text-right font-medium text-slate-900">{String(value)}</span>
                         </li>
                       ))}
                     </ul>
@@ -331,7 +332,7 @@ export default async function Home() {
                 </h2>
                 <p className="text-slate-600">Potret kegiatan belajar dan fasilitas SMKS Muara Indonesia Jakarta.</p>
               </div>
-              <SchoolGallery />
+              <SchoolGallery galleries={galleries} />
             </ScrollReveal>
           </div>
         </section>

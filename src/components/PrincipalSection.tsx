@@ -7,12 +7,12 @@ import { getSchoolProfile } from "@/lib/db";
 export default async function PrincipalSection() {
   const profile = await getSchoolProfile();
 
-  const name = profile?.principal_name || "Drs. H. Ahmad Fauzi, M.Pd.";
+  const name = String(profile?.principal_name || "Drs. H. Ahmad Fauzi, M.Pd.");
   const title = "Kepala Sekolah";
-  const greeting = profile?.principal_greeting || "Assalamu'alaikum warahmatullahi wabarakatuh.";
-  const message = profile?.principal_message || "Selamat datang di SMKS Muara Indonesia Jakarta. Kami menyiapkan siswa yang siap bekerja, berkarakter, dan percaya diri.";
-  const photo = profile?.principal_photo || "/gallery/20103774-4.jpg";
-  const facts = profile?.principal_facts || [
+  const greeting = String(profile?.principal_greeting || "Assalamu'alaikum warahmatullahi wabarakatuh.");
+  const message = String(profile?.principal_message || "Selamat datang di SMKS Muara Indonesia Jakarta. Kami menyiapkan siswa yang siap bekerja, berkarakter, dan percaya diri.");
+  const photo = String(profile?.principal_photo || "/gallery/20103774-4.jpg");
+  const facts = Array.isArray(profile?.principal_facts) ? profile.principal_facts : [
     { label: "Akreditasi", value: "A" },
     { label: "Masa jabatan", value: "20-" },
     { label: "Lembaga", value: "Yayasan Al-Chairiyah" },

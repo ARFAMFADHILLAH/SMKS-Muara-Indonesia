@@ -20,16 +20,16 @@ export default async function CreativeSpaceSection() {
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
-            {creativeWorks.map((work) => (
-              <div key={work.id} className="border border-slate-200/70 p-6 rounded-2xl flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-shadow">
+            {creativeWorks.map((work, index) => (
+              <div key={String(work.id || index)} className="border border-slate-200/70 p-6 rounded-2xl flex flex-col justify-between bg-white shadow-sm hover:shadow-md transition-shadow">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="inline-block bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 uppercase tracking-wider rounded-md">
-                      {work.category}
+                      {String(work.category || "")}
                     </span>
                   </div>
-                  <h3 className="font-semibold text-slate-900 text-lg mb-2">{work.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{work.description}</p>
+                  <h3 className="font-semibold text-slate-900 text-lg mb-2">{String(work.title || "")}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{String(work.description || "")}</p>
                 </div>
                 <div className="border-t border-slate-100 pt-4 flex items-center gap-2 text-sm font-medium text-emerald-700">
                   <Sparkles className="h-4 w-4" />

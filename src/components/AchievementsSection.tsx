@@ -20,19 +20,19 @@ export default async function AchievementsSection() {
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2">
-            {achievementsList.map((item) => (
-              <div key={item.id} className="border border-slate-200/70 bg-white p-6 rounded-2xl shadow-sm flex items-start gap-4">
+            {achievementsList.map((item, index) => (
+              <div key={String(item.id || index)} className="border border-slate-200/70 bg-white p-6 rounded-2xl shadow-sm flex items-start gap-4">
                 <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center bg-amber-50 text-amber-700 rounded-xl">
                   <Trophy className="h-6 w-6" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">{item.category}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">{String(item.category || "")}</span>
                     <span className="text-slate-300">•</span>
-                    <span className="text-xs text-slate-500">{item.year}</span>
+                    <span className="text-xs text-slate-500">{String(item.year || "")}</span>
                   </div>
-                  <h3 className="font-semibold text-slate-900 mb-1">{item.title}</h3>
-                  <p className="text-sm text-slate-600">{item.description}</p>
+                  <h3 className="font-semibold text-slate-900 mb-1">{String(item.title || "")}</h3>
+                  <p className="text-sm text-slate-600">{String(item.description || "")}</p>
                 </div>
               </div>
             ))}

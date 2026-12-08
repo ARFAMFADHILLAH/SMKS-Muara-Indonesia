@@ -5,27 +5,18 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { supabase } from "@/lib/supabase";
 import type { Gallery } from "@/lib/types";
-import { SkeletonGallery } from "@/components/Skeleton";
 
 const autoplayOptions = { delay: 4000, stopOnInteraction: true, stopOnMouseEnter: true };
 
-export default function SchoolGallery() {
+interface SchoolGalleryProps {
+  galleries: Gallery[];
+}
+
+export default function SchoolGallery({ galleries }: SchoolGalleryProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay(autoplayOptions)]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [slideCount, setSlideCount] = useState(0);
-  const [galleries, setGalleries] = useState<Gallery[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchGalleries() {
-      const { data } = await supabase.from("galleries").select("*").order("order_index", { ascending: true });
-      if (data) setGalleries(data);
-      setLoading(false);
-    }
-    fetchGalleries();
-  }, []);
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -44,9 +35,7 @@ export default function SchoolGallery() {
     emblaApi.on("select", () => setSelectedIndex(emblaApi.selectedScrollSnap()));
   }, [emblaApi, galleries]);
 
-  if (loading) return <SkeletonGallery />;
-
-  if (galleries.length === 0) return null;
+  if (!galleries || galleries.length === 0) return null;
 
   return (
     <div className="relative">

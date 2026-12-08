@@ -10,9 +10,9 @@ export default async function Testimonials() {
   return (
     <div>
       <div className="grid gap-6 md:grid-cols-3">
-        {testimonials.map((t) => (
+        {testimonials.map((t, index) => (
           <div
-            key={t.id}
+            key={String(t.id || index)}
             className="border border-slate-200/70 p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm"
           >
             <div className="mb-3 flex gap-0.5">
@@ -20,15 +20,15 @@ export default async function Testimonials() {
                 <Star
                   key={s}
                   className={`h-4 w-4 ${
-                    s < t.rating ? "fill-amber-500 text-amber-500" : "text-slate-300"
+                    s < Number(t.rating || 5) ? "fill-amber-500 text-amber-500" : "text-slate-300"
                   }`}
                 />
               ))}
             </div>
-            <p className="mb-4 text-sm leading-relaxed text-slate-700">"{t.content}"</p>
+            <p className="mb-4 text-sm leading-relaxed text-slate-700">"{String(t.content || "")}"</p>
             <div>
-              <p className="text-sm font-medium text-slate-900">{t.name}</p>
-              <p className="text-xs text-slate-500">{t.role}</p>
+              <p className="text-sm font-medium text-slate-900">{String(t.name || "")}</p>
+              <p className="text-xs text-slate-500">{String(t.role || "")}</p>
             </div>
           </div>
         ))}

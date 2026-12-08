@@ -20,19 +20,19 @@ export default async function DocumentsSection() {
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
-            {documentsList.map((doc) => (
-              <div key={doc.id} className="border border-slate-200/70 bg-white p-5 rounded-2xl shadow-sm flex items-center justify-between gap-4">
+            {documentsList.map((doc, index) => (
+              <div key={String(doc.id || index)} className="border border-slate-200/70 bg-white p-5 rounded-2xl shadow-sm flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl">
                     PDF
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-900 text-sm sm:text-base">{doc.title}</h3>
-                    <p className="text-xs text-slate-500">Ukuran file: {doc.file_size}</p>
+                    <h3 className="font-semibold text-slate-900 text-sm sm:text-base">{String(doc.title || "")}</h3>
+                    <p className="text-xs text-slate-500">Ukuran file: {String(doc.file_size || "")}</p>
                   </div>
                 </div>
                 <a
-                  href={doc.file_url}
+                  href={String(doc.file_url || "#")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 bg-slate-900 px-3.5 py-2 text-xs font-medium text-white rounded-xl transition-colors hover:bg-emerald-700"
